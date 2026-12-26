@@ -1,6 +1,6 @@
 # Automated PDF Invoice & Receipt Processor
 
-**Status:** working prototype. CI runs the processor on sample invoices on every push.
+**Status:** working prototype. CI runs the test suite and the processor on every push.
 
 ## Problem
 Accounts teams retype invoice totals by hand, and duplicate invoices and unusually large approvals are easy to miss.
@@ -26,14 +26,20 @@ Set `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` as environment variables. Neve
 
 *Video or screenshots: to be added.*
 
-## CI
-GitHub Actions job "Process Invoices" runs on each push. Last successful run: 11 seconds, all steps green.
-
 ## Testing
-- Automated tests: run `pytest -v`. *Result to be added after the local run.*
-- CI: the processor ran end to end and wrote `output/invoices.csv`.
+| Check | Result |
+|---|---|
+| `pytest -v` (GitHub Actions, Python 3.12) | ✅ 2 passed in 0.24s |
+| Tests covered | Math mismatch and duplicate flagging; clean low-value invoice approved |
+| CI processor run | ✅ Processed 1 invoice, wrote `output/invoices.csv` |
+
+Only two tests exist, both on the reconciliation logic. Extraction is not covered by automated tests.
+
+## CI
+GitHub Actions runs on each push: install, `pytest -v`, then the processor. Last run: all steps green, 11 seconds.
 
 ## Limitations
+- Only two unit tests, covering the reconciliation logic. Extraction accuracy is not measured against a labelled invoice set.
 - Accuracy depends on the LLM. Extraction is not verified against a human-checked dataset.
 - Works best on text-based PDFs and clean layouts. Scanned images, handwriting and unusual formats may fail or extract incorrectly.
 - Duplicate detection relies on invoice numbers being present and unique.
@@ -42,4 +48,4 @@ GitHub Actions job "Process Invoices" runs on each push. Last successful run: 11
 - Node.js 20 actions in the workflow are deprecated and will need updating.
 
 ## Next
-Replace the threshold with a setting, add a scanned-PDF test case and an error handler.
+Add extraction tests on sample PDFs, make the threshold a setting, and add an error handler.
