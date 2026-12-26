@@ -1,0 +1,8 @@
+INVOICE #INV-2026-001
+Vendor: Acme Cloud Services
+Date: 2026-12-22
+Due Date: 2027-01-21
+Item: Support call x2 @ $75.00
+Subtotal: $150.00
+Tax: $12.00
+Total Due: $162.00 USD
